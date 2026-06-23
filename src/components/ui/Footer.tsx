@@ -23,7 +23,7 @@ export default function Footer() {
               {["Home", "About", "Services", "Routes", "Contact"].map((link) => (
                 <li key={link}>
                   <Link
-                    href={link === "Home" ? "/" : `/#${link.toLowerCase()}`}
+                    href={link === "Home" ? "/" : link === "Contact" ? "/contact" : `/#${link.toLowerCase()}`}
                     className="text-gray-300 hover:text-white transition-colors flex items-center gap-2"
                   >
                     <span className="text-[var(--color-secondary)]">›</span> {link}
@@ -40,8 +40,8 @@ export default function Footer() {
               <li className="flex items-start gap-3">
                 <Phone className="text-[var(--color-secondary)] mt-1 flex-shrink-0" size={20} />
                 <div>
-                  <p className="font-medium">Phone & WhatsApp</p>
-                  <p className="text-gray-300">9265838104</p>
+                  <p className="font-medium">Phone</p>
+                  <p className="text-gray-300"><a href="tel:+919265838104" className="hover:text-white transition-colors">+91 92658 38104</a></p>
                 </div>
               </li>
               <li className="flex items-start gap-3">

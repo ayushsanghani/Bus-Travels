@@ -26,7 +26,7 @@ export default function Navbar() {
 
   const links = [
     { name: "Home", href: "/" },
-    { name: "Services", href: "/#services" },
+    { name: "Services", href: "/services" },
     { name: "Gallery", href: "/gallery" },
     { name: "Book Ticket", href: "/book-ticket" },
     { name: "Contact", href: "/contact" },

@@ -3,7 +3,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { CheckCircle2, ShieldCheck, Clock, MapPin, Star, ThumbsUp, Users, Bus, Calendar, HeartHandshake, Phone } from "lucide-react";
+import { CheckCircle2, ShieldCheck, Clock, MapPin, Star, ThumbsUp, Users, Bus, Calendar, HeartHandshake, Phone, Award } from "lucide-react";
+import BookingSection from "./BookingSection";
+import ContactSection from "@/components/shared/ContactSection";
+import ServicesSection from "@/components/shared/ServicesSection";
 
 const fadeIn = {
   hidden: { opacity: 0, y: 30 },
@@ -53,13 +56,11 @@ export default function HomeContent() {
                   Book Ticket Now
                 </Link>
                 <a 
-                  href="https://wa.me/919265838104" 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
+                  href="tel:+919265838104" 
                   className="bg-black/40 backdrop-blur-lg border-2 border-white/30 hover:bg-white/20 hover:border-white/60 text-white px-8 py-4 rounded-full font-bold text-lg md:text-xl text-center transition-all flex items-center justify-center gap-3 shadow-xl hover:-translate-y-1"
                 >
-                  <svg className="w-6 h-6 text-green-400" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
-                  WhatsApp Us
+                  <Phone className="w-6 h-6 text-green-400" />
+                  Call Now
                 </a>
               </motion.div>
               
@@ -124,104 +125,97 @@ export default function HomeContent() {
         </div>
       </div>
 
+      <BookingSection />
+
       {/* About Us */}
-      <section id="about" className="py-24 bg-white relative overflow-hidden">
-        {/* Subtle Decorative Backgrounds */}
-        <div className="absolute top-0 left-0 w-full h-full overflow-hidden z-0 pointer-events-none">
-           <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-[var(--color-secondary)]/5 blur-3xl"></div>
-           <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] rounded-full bg-[var(--color-primary)]/5 blur-3xl"></div>
-        </div>
+      <section id="about" className="py-16 lg:py-20 bg-white relative overflow-hidden">
+        <div className="absolute top-0 right-0 w-1/3 h-full bg-gray-50 -skew-x-12 transform origin-top translate-x-20 z-0"></div>
+        <div className="absolute bottom-0 left-0 w-64 h-64 bg-[var(--color-secondary)]/5 rounded-full blur-3xl z-0"></div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-100px" }}
-            variants={staggerContainer}
-            className="text-center max-w-4xl mx-auto mb-20"
-          >
-            <motion.h2 variants={fadeIn} className="text-4xl md:text-5xl lg:text-6xl font-bold text-[var(--color-primary)] mb-6 tracking-tight">
-              Setting the Standard in Passenger Travel
-            </motion.h2>
-            <motion.div variants={fadeIn} className="w-24 h-1.5 bg-[var(--color-secondary)] mx-auto mb-8 rounded-full"></motion.div>
-            <motion.p variants={fadeIn} className="text-xl text-gray-600 leading-relaxed">
-              Ramkrupa Travels is Gujarat's most trusted name in passenger transportation. With over 15 years of dedicated service, we have redefined road travel by combining luxury, unwavering safety standards, and absolute punctuality. Your journey is our responsibility.
-            </motion.p>
-          </motion.div>
-
-          {/* Stats Grid */}
-          <motion.div 
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={staggerContainer}
-            className="grid grid-cols-2 md:grid-cols-4 gap-6 lg:gap-8"
-          >
-            {[
-              { number: "15+", label: "Years Experience" },
-              { number: "10k+", label: "Happy Travelers" },
-              { number: "50+", label: "Luxury Coaches" },
-              { number: "100%", label: "Safety Record" }
-            ].map((stat, idx) => (
+          <div className="flex flex-col lg:flex-row gap-16 items-center">
+            
+            <motion.div 
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8 }}
+              className="w-full lg:w-1/2 relative"
+            >
+              <div className="relative aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
+                <Image
+                  src="/services/group.png"
+                  alt="Ramkrupa Travels Team"
+                  fill
+                  className="object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-tr from-[var(--color-primary)]/40 to-transparent"></div>
+              </div>
+              
+              {/* Floating Experience Badge */}
               <motion.div 
-                variants={fadeIn} 
-                key={idx} 
-                className="bg-white p-8 rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-gray-100 text-center hover:-translate-y-2 transition-transform duration-500"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.4 }}
+                className="absolute -bottom-8 -right-8 bg-[var(--color-primary)] text-white p-8 rounded-3xl shadow-xl border-4 border-white"
               >
-                <h3 className="text-4xl md:text-5xl font-black text-[var(--color-primary)] mb-3">{stat.number}</h3>
-                <p className="text-[var(--color-secondary)] font-bold uppercase tracking-widest text-sm">{stat.label}</p>
+                <div className="text-center">
+                  <span className="block text-5xl font-black text-[var(--color-secondary)] mb-1">15+</span>
+                  <span className="font-bold tracking-widest uppercase text-xs text-gray-300">Years of<br/>Excellence</span>
+                </div>
               </motion.div>
-            ))}
-          </motion.div>
+            </motion.div>
+
+            <motion.div 
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={staggerContainer}
+              className="w-full lg:w-1/2"
+            >
+              <motion.div variants={fadeIn} className="flex items-center gap-3 mb-4">
+                <div className="w-10 h-1 bg-[var(--color-secondary)]"></div>
+                <span className="text-[var(--color-primary)] font-bold tracking-widest uppercase text-sm">About Ramkrupa Travels</span>
+              </motion.div>
+              
+              <motion.h2 variants={fadeIn} className="text-4xl lg:text-5xl font-bold text-[var(--color-primary)] mb-6 leading-tight">
+                Gujarat's Most Trusted Passenger Transport
+              </motion.h2>
+              
+              <motion.p variants={fadeIn} className="text-lg text-gray-600 mb-8 leading-relaxed">
+                We have redefined road travel by combining luxury, unwavering safety standards, and absolute punctuality. Your journey is not just a route we cover; it is a promise we deliver.
+              </motion.p>
+              
+              <motion.div variants={fadeIn} className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-10">
+                {[
+                  { icon: ShieldCheck, title: "100% Safety Record", desc: "Rigorous protocols & maintenance" },
+                  { icon: Award, title: "Premium Comfort", desc: "Luxury coaches with top amenities" },
+                  { icon: Users, title: "Expert Drivers", desc: "Highly trained professionals" },
+                  { icon: Clock, title: "On-Time Departures", desc: "Respecting your valuable time" }
+                ].map((item, idx) => (
+                  <div key={idx} className="flex gap-4 items-start">
+                    <div className="w-12 h-12 rounded-full bg-[var(--color-background)] flex items-center justify-center flex-shrink-0 text-[var(--color-secondary)]">
+                      <item.icon size={24} />
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-[var(--color-primary)] mb-1">{item.title}</h4>
+                      <p className="text-sm text-gray-500 leading-snug">{item.desc}</p>
+                    </div>
+                  </div>
+                ))}
+              </motion.div>
+            </motion.div>
+
+          </div>
         </div>
       </section>
 
       {/* Services */}
-      <section id="services" className="py-24 bg-[var(--color-background)]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-[var(--color-primary)] mb-4">Our Services</h2>
-            <div className="w-20 h-1.5 bg-[var(--color-secondary)] mx-auto mb-6"></div>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-              We offer a wide range of specialized transportation services tailored to meet your specific travel requirements.
-            </p>
-          </div>
-
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-100px" }}
-            variants={staggerContainer}
-            className="grid md:grid-cols-2 lg:grid-cols-3 gap-8"
-          >
-            {[
-              { title: "Wedding Transportation", image: "/services/wedding.png", icon: HeartHandshake, desc: "Luxury bus arrangements for marriage functions and guests." },
-              { title: "Religious Tours", image: "/services/religious.png", icon: MapPin, desc: "Comfortable travel for pilgrimage and temple visits." },
-              { title: "Group Tours", image: "/services/group.png", icon: Users, desc: "Customized transportation for groups and organizations." },
-              { title: "Family Trips", image: "/services/family.png", icon: Calendar, desc: "Safe and comfortable travel for family vacations." },
-              { title: "Corporate Travel", image: "/services/corporate.png", icon: CheckCircle2, desc: "Employee and business transportation solutions." },
-              { title: "Picnic Tours", image: "/services/picnic.png", icon: MapPin, desc: "Affordable and enjoyable transportation packages." }
-            ].map((service, idx) => (
-              <motion.div key={idx} variants={fadeIn} className="bg-white rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.06)] hover:shadow-[0_20px_50px_rgba(7,27,77,0.12)] transition-all duration-300 border border-gray-100 group overflow-hidden flex flex-col hover:-translate-y-1">
-                <div className="relative w-full h-56 overflow-hidden">
-                  <Image src={service.image} alt={service.title} fill sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" className="object-cover group-hover:scale-105 transition-transform duration-500" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-primary)]/80 via-transparent to-transparent opacity-60"></div>
-                </div>
-                <div className="p-8 flex-1 flex flex-col relative bg-white">
-                  <div className="w-14 h-14 bg-white rounded-full flex items-center justify-center mb-4 shadow-[0_4px_20px_rgba(0,0,0,0.08)] group-hover:bg-[var(--color-primary)] transition-colors absolute -top-7 right-8 border border-gray-50">
-                    <service.icon className="text-[var(--color-secondary)] group-hover:text-white transition-colors" size={24} />
-                  </div>
-                  <h3 className="text-xl font-bold text-[var(--color-primary)] mt-2 mb-3">{service.title}</h3>
-                  <p className="text-gray-600 leading-relaxed">{service.desc}</p>
-                </div>
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
-      </section>
+      <ServicesSection />
 
       {/* Routes */}
-      <section id="routes" className="py-24 bg-white relative">
+      <section id="routes" className="py-16 bg-white relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
             <div>
@@ -290,7 +284,7 @@ export default function HomeContent() {
       </section>
 
       {/* Customer Reviews */}
-      <section className="py-24 bg-white">
+      <section className="py-16 lg:py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-4xl font-bold text-[var(--color-primary)] mb-4">Customer Reviews</h2>
@@ -319,6 +313,9 @@ export default function HomeContent() {
           </div>
         </div>
       </section>
+
+      {/* Contact Section */}
+      <ContactSection hideInfo={true} />
     </div>
   );
 }
